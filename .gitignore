@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.py[cod]
+data/raw/*
+data/processed/*
+artifacts/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!artifacts/.gitkeep
+.env
+.DS_Store
+
+# Backend local environment and generated files
+backend/venv/
+backend/__pycache__/
+backend/*.db
+backend/test_10001_rows.csv
+backend/test_bulk_5_rows.csv
+
+# Local test input files
+/bulk_test.csv
+/empty_test.csv
+/invalid_test.csv
+
+# Required model files for live prediction
+!artifacts/standalone_ann.keras
+!artifacts/ann_preprocessor.joblib
+!artifacts/extended_dnn.keras
+!artifacts/extended_dnn_preprocessing.joblib

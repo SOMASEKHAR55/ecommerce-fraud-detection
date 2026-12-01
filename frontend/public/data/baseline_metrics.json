@@ -1,0 +1,28 @@
+{
+  "threshold": 0.7499999999999997,
+  "accuracy": 0.9399935730029917,
+  "precision": 0.35119527262959976,
+  "recall": 0.23682303930447382,
+  "f1": 0.2828861964517525,
+  "roc_auc": 0.7326189783153056,
+  "pr_auc": 0.2793458833935345,
+  "confusion_matrix": {
+    "tn": 205070,
+    "fp": 4831,
+    "fn": 8427,
+    "tp": 2615
+  },
+  "false_positive_rate": 0.023015612121905088,
+  "model": "Logistic Regression + Class Weight Balanced",
+  "split": {
+    "train": 1031066,
+    "validation": 220943,
+    "test": 220943
+  },
+  "fraud_counts": {
+    "train": 51696,
+    "validation": 11100,
+    "test": 11042
+  },
+  "note": "Chronological split. Imputation, scaling and encoding are fitted on training data only. Class weighting handles class imbalance. Validation selects threshold; test remains untouched."
+}

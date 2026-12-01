@@ -1,0 +1,6 @@
+{
+  "total_transactions": 1472952,
+  "fraud_transactions": 73838,
+  "legitimate_transactions": 1399114,
+  "fraud_rate": 5.01
+}
