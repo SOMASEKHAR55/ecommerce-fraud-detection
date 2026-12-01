@@ -110,10 +110,11 @@ def predict_transaction(payload):
         ann_input = ann_input.toarray()
 
     ann_score = float(
-        ann_model.predict(
-            np.asarray(ann_input, dtype=np.float32), verbose=0
-        )[0][0]
-    )
+    ann_model(
+        np.asarray(ann_input, dtype=np.float32),
+        training=False
+    ).numpy()[0][0]
+)
 
     dnn_encoded = dnn_preprocessor.transform(X)
     if hasattr(dnn_encoded, "toarray"):
@@ -132,10 +133,11 @@ def predict_transaction(payload):
     dnn_input = np.hstack([encoded_features, lda_features])
 
     dnn_score = float(
-        dnn_model.predict(
-            np.asarray(dnn_input, dtype=np.float32), verbose=0
-        )[0][0]
-    )
+    dnn_model(
+        np.asarray(dnn_input, dtype=np.float32),
+        training=False
+    ).numpy()[0][0]
+)
 
     hybrid_score = ANN_WEIGHT * ann_score + DNN_WEIGHT * dnn_score
 
