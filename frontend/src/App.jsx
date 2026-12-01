@@ -1183,8 +1183,8 @@ function TransactionsPage() {
       />
 
       <Panel
-        title="All Transactions"
-        subtitle={`${total.toLocaleString()} total transaction records`}
+        title="Sample Transactions"
+subtitle={`${total.toLocaleString()} sample transaction records from the original 1,472,952 transactions`}
       >
         {loading ? (
           <p className="history-message">Loading transactions...</p>
@@ -1202,9 +1202,9 @@ function TransactionsPage() {
                     <th>Payment</th>
                     <th>Category</th>
                     <th>Device</th>
-                    <th>Fraud Probability</th>
+                    <th>Recorded Fraud Probability</th>
                     <th>Actual Status</th>
-                    <th>Model Prediction</th>
+                    <th>Dataset Prediction</th>
                   </tr>
                 </thead>
 

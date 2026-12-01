@@ -24,15 +24,7 @@ CORS(app)
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "prediction_history.db")
-TRANSACTIONS_CSV = os.path.abspath(
-    os.path.join(
-        os.path.dirname(__file__),
-        "..",
-        "data",
-        "processed",
-        "fraud_transactions_recovered.csv"
-    )
-)
+TRANSACTIONS_CSV = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data", "deployment", "fraud_transactions_sample.csv"))
 REQUIRED_FIELDS = [
     "Transaction Amount",
     "Transaction Hour",
@@ -124,21 +116,14 @@ def get_transactions():
     try:
         page = max(request.args.get("page", 1, type=int), 1)
         limit = min(max(request.args.get("limit", 50, type=int), 1), 100)
-
         skip = (page - 1) * limit
-        transactions = []
 
         with open(TRANSACTIONS_CSV, "r", newline="", encoding="utf-8-sig") as file:
             reader = csv.DictReader(file)
+            all_transactions = list(reader)
 
-            for index, row in enumerate(reader):
-                if index >= skip and index < skip + limit:
-                    transactions.append(row)
-
-                if index >= skip + limit:
-                    break
-
-        total = 1472952
+        total = len(all_transactions)
+        transactions = all_transactions[skip:skip + limit]
 
         return jsonify({
             "status": "success",
@@ -146,13 +131,14 @@ def get_transactions():
             "page": page,
             "limit": limit,
             "total_pages": (total + limit - 1) // limit,
+            "data_scope": "sample",
+            "message": "Showing a 10,000-record sample from the original dataset.",
             "transactions": transactions
         })
 
     except Exception:
         app.logger.exception("Transactions fetch failed")
         return jsonify({"error": "Unable to fetch transactions"}), 500
-    
 # --------------------------------------------------
 # BACKUP EXISTING MODEL ARTIFACTS
 # --------------------------------------------------
