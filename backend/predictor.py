@@ -15,11 +15,11 @@ from src.feature_policy import NUMERIC_FEATURES, CATEGORICAL_FEATURES
 ARTIFACTS_DIR = BASE_DIR / "artifacts"
 
 ann_model = keras.models.load_model(
-    ARTIFACTS_DIR / "standalone_ann.keras"
+    ARTIFACTS_DIR / "standalone_ann.h5"
 )
 
 dnn_model = keras.models.load_model(
-    ARTIFACTS_DIR / "extended_dnn.keras"
+    ARTIFACTS_DIR / "extended_dnn.h5"
 )
 
 ann_preprocessor = joblib.load(
