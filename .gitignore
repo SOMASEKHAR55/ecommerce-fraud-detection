@@ -27,3 +27,5 @@ backend/test_bulk_5_rows.csv
 !artifacts/ann_preprocessor.joblib
 !artifacts/extended_dnn.keras
 !artifacts/extended_dnn_preprocessing.joblib
+!artifacts/standalone_ann.h5
+!artifacts/extended_dnn.h5
